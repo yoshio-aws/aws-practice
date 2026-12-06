@@ -1,0 +1,16 @@
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+
+# Terraform variable files
+*.tfvars
+
+# AWS credentials
+.aws/
+credentials
+
+# Other sensitive files
+.env
+.env.*
