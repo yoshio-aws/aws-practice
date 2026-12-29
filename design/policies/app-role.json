@@ -1,0 +1,30 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowReadProductImages",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::prod-ec-product-images/products/sample-product-001.jpg",
+        "arn:aws:s3:::prod-ec-product-images/products/sample-product-002.jpg"
+      ]
+    },
+    {
+      "Sid": "AllowReadApplicationSecrets",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:ap-northeast-1:123456789012:secret:prod/ec/db-credentials-AbCdEf",
+        "arn:aws:secretsmanager:ap-northeast-1:123456789012:secret:prod/ec/payment-api-key-GhIjKl"
+      ]
+    },
+    {
+      "Sid": "AllowPublishOrderEvents",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:ap-northeast-1:123456789012:prod-ec-order-events"
+    }
+  ]
+}
