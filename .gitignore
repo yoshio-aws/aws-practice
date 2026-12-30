@@ -1,16 +1,30 @@
-
-# Terraform
+# Terraformローカル生成物・状態ファイル
 **/.terraform/
 *.tfstate
 *.tfstate.*
+*.tfplan
 
-# Terraform variable files
+# Terraform変数ファイル
 *.tfvars
+*.tfvars.json
+!terraform.tfvars.example
 
-# AWS credentials
+# Terraformエラーログ
+crash.log
+crash.*.log
+
+# Terraformローカル上書き設定
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# AWS認証情報
 .aws/
 credentials
 
-# Other sensitive files
+# その他の機密情報
 .env
 .env.*
+
+# .terraform.lock.hcl はGitで管理する。

@@ -1,0 +1,93 @@
+# 演習用の値。実環境へのapplyは本課題に含めない。
+project = "training-aws-migration"
+env     = "prod"
+
+region               = "ap-northeast-1"
+vpc_name             = "prod-vpc"
+vpc_cidr             = "10.20.0.0/16"
+enable_dns_support   = true
+enable_dns_hostnames = true
+igw_name             = "prod-igw"
+
+subnets = {
+  prod-public-a = {
+    az                      = "ap-northeast-1a"
+    cidr                    = "10.20.1.0/24"
+    role                    = "public"
+    route_table             = "prod-public-rt"
+    map_public_ip_on_launch = false
+  }
+  prod-app-a = {
+    az                      = "ap-northeast-1a"
+    cidr                    = "10.20.2.0/24"
+    role                    = "app"
+    route_table             = "prod-app-rt-a"
+    map_public_ip_on_launch = false
+  }
+  prod-db-a = {
+    az                      = "ap-northeast-1a"
+    cidr                    = "10.20.3.0/24"
+    role                    = "db"
+    route_table             = "prod-db-rt"
+    map_public_ip_on_launch = false
+  }
+  prod-public-c = {
+    az                      = "ap-northeast-1c"
+    cidr                    = "10.20.11.0/24"
+    role                    = "public"
+    route_table             = "prod-public-rt"
+    map_public_ip_on_launch = false
+  }
+  prod-app-c = {
+    az                      = "ap-northeast-1c"
+    cidr                    = "10.20.12.0/24"
+    role                    = "app"
+    route_table             = "prod-app-rt-c"
+    map_public_ip_on_launch = false
+  }
+  prod-db-c = {
+    az                      = "ap-northeast-1c"
+    cidr                    = "10.20.13.0/24"
+    role                    = "db"
+    route_table             = "prod-db-rt"
+    map_public_ip_on_launch = false
+  }
+}
+
+route_tables = {
+  prod-public-rt = { route_type = "igw" }
+  prod-app-rt-a  = { route_type = "nat", nat_gateway = "prod-nat-a" }
+  prod-app-rt-c  = { route_type = "nat", nat_gateway = "prod-nat-c" }
+  prod-db-rt     = { route_type = "local" }
+}
+default_route_cidr = "0.0.0.0/0"
+
+# NATの名前 → 配置先Public Subnet名。EIPはNATごとに1個。
+nat_gateways = {
+  prod-nat-a = "prod-public-a"
+  prod-nat-c = "prod-public-c"
+}
+
+s3_endpoint_name = "prod-s3"
+s3_service       = "s3"
+interface_endpoints = {
+  prod-ecr-api = "ecr.api"
+  prod-ecr-dkr = "ecr.dkr"
+}
+private_dns_enabled = true
+
+security_group_names = {
+  alb       = "sg-alb"
+  app       = "sg-app"
+  db        = "sg-db"
+  vpce      = "sg-vpce"
+  lambda_db = "sg-lambda-db"
+}
+internet_ingress_cidr = "0.0.0.0/0"
+# C-1の暫定値。宛先や追加EPは後続確認。
+external_https_cidr = "0.0.0.0/0"
+http_port           = 80
+https_port          = 443
+# C-1の暫定値。実アプリ仕様・ALBターゲットの設定と統一する。
+app_https_port = 8443
+db_port        = 3306
